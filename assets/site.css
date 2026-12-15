@@ -89,6 +89,7 @@ main{display:block}
 .hero{position:relative;min-height:min(100svh,900px);display:flex;align-items:flex-end;color:var(--ink);background:#eaf2fb url(img/v5-hero-b-mobile.jpg) center/cover no-repeat;isolation:isolate}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.1) 20%,rgba(255,255,255,.9) 34%,rgba(255,255,255,.92) 60%,rgba(255,255,255,.95) 100%)}
 .hero .wrap{padding-top:calc(var(--bn) + 120px);padding-bottom:28px}
+.hero .eyebrow{color:var(--p);margin-bottom:10px}
 .hero h1{font-size:clamp(2.6rem,11vw,5.2rem);font-weight:800}
 .hero h1 span{background:linear-gradient(90deg,#1e40af,#0e5f7c);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p.lead{margin:18px 0 26px;font-size:clamp(1.05rem,4.2vw,1.3rem);color:#1e293b;max-width:34ch}
@@ -225,6 +226,7 @@ summary::after{content:"+";flex:none;font:400 28px var(--fs);color:var(--p);tran
 details[open]>summary::after{transform:rotate(45deg)}
 details p{padding:0 0 18px;color:var(--mut);max-width:70ch}
 .fq{max-width:820px}
+.fq-blog{margin-top:32px}.fq-blog a{display:block;padding:14px 28px 14px 0;border-top:1px solid var(--line);font-weight:600;color:var(--p);text-decoration:none;position:relative}.fq-blog a::after{content:"\2192";position:absolute;right:4px;top:14px}.fq-blog a:hover{color:var(--pd)}
 .fq-more{margin-top:8px;border:1px dashed var(--line);border-radius:12px;padding:0 16px}
 .fq-more>summary{color:var(--p)}
 .kon{position:relative;color:#fff;isolation:isolate;background:var(--navy) url(img/v3-it-mreza-podataka.jpg) center/cover}
