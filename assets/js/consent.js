@@ -209,7 +209,7 @@
   function injectFab() {
     if (document.getElementById('dm-fab')) return;
     var css =
-      '#dm-fab{position:fixed;right:20px;bottom:20px;z-index:9990;display:flex;flex-direction:column;gap:12px;align-items:flex-end;font-family:inherit}' +
+      '#dm-fab{position:fixed;right:20px;bottom:20px;z-index:9990;display:flex;flex-direction:column;gap:12px;align-items:flex-end;font-family:inherit}#dm-fab{pointer-events:none}#dm-fab button.dm-t,#dm-fab.open .dm-acts{pointer-events:auto}' +
       '#dm-fab .dm-acts{display:flex;flex-direction:column;gap:12px;align-items:flex-end;opacity:0;transform:translateY(12px) scale(.95);pointer-events:none;transition:opacity .2s ease,transform .2s ease}' +
       '#dm-fab.open .dm-acts{opacity:1;transform:none;pointer-events:auto}' +
       '#dm-fab a.dm-b{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:999px;color:#fff;font-weight:600;font-size:15px;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.18)}' +
