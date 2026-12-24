@@ -1,6 +1,6 @@
 /* Landing: mjerenje kontakata (GA4/Pixel) i kratki upit. Preneseno iz postojece stranice; slanje je zasticeno van datamaks.net. */
 (function () {
-  var PAGES = { 'softver-za-namjestaj-po-mjeri': 'landing-softver', 'softver-po-mjeri-proizvodnja': 'landing-proizvodnja', 'ig': 'ig' };
+  var PAGES = { 'softver-za-namjestaj-po-mjeri': 'landing-softver', 'softver-po-mjeri-proizvodnja': 'landing-proizvodnja', 'evidencija-radnog-vremena': 'landing-evidencija-radnog-vremena', 'ig': 'ig' };
   var PAGE = PAGES[location.pathname.split('/').filter(Boolean).pop()] || 'landing';
   function dmTrack(name, kanal) {
     if (window.gtag) { gtag('event', name, { kanal: kanal, stranica: PAGE }); }

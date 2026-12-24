@@ -918,4 +918,64 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://datamaks.net/evidencija-radnog-vremena/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://datamaks.net/evidencija-radnog-vremena/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://datamaks.net/hr/evidencija-radnog-vremena/"/>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://datamaks.net/sr/evidencija-radnog-vremena/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://datamaks.net/en/evidencija-radnog-vremena/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://datamaks.net/de/evidencija-radnog-vremena/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://datamaks.net/evidencija-radnog-vremena/"/>
+  </url>
+  <url>
+    <loc>https://datamaks.net/hr/evidencija-radnog-vremena/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://datamaks.net/evidencija-radnog-vremena/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://datamaks.net/hr/evidencija-radnog-vremena/"/>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://datamaks.net/sr/evidencija-radnog-vremena/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://datamaks.net/en/evidencija-radnog-vremena/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://datamaks.net/de/evidencija-radnog-vremena/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://datamaks.net/evidencija-radnog-vremena/"/>
+  </url>
+  <url>
+    <loc>https://datamaks.net/sr/evidencija-radnog-vremena/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://datamaks.net/evidencija-radnog-vremena/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://datamaks.net/hr/evidencija-radnog-vremena/"/>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://datamaks.net/sr/evidencija-radnog-vremena/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://datamaks.net/en/evidencija-radnog-vremena/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://datamaks.net/de/evidencija-radnog-vremena/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://datamaks.net/evidencija-radnog-vremena/"/>
+  </url>
+  <url>
+    <loc>https://datamaks.net/en/evidencija-radnog-vremena/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://datamaks.net/evidencija-radnog-vremena/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://datamaks.net/hr/evidencija-radnog-vremena/"/>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://datamaks.net/sr/evidencija-radnog-vremena/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://datamaks.net/en/evidencija-radnog-vremena/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://datamaks.net/de/evidencija-radnog-vremena/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://datamaks.net/evidencija-radnog-vremena/"/>
+  </url>
+  <url>
+    <loc>https://datamaks.net/de/evidencija-radnog-vremena/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://datamaks.net/evidencija-radnog-vremena/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://datamaks.net/hr/evidencija-radnog-vremena/"/>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://datamaks.net/sr/evidencija-radnog-vremena/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://datamaks.net/en/evidencija-radnog-vremena/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://datamaks.net/de/evidencija-radnog-vremena/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://datamaks.net/evidencija-radnog-vremena/"/>
+  </url>
 </urlset>
