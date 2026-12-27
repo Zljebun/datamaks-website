@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Evidencija radnog vremena · demo modul · Datamaks</title>
-<meta name="description" content="Klikabilni demo modula za evidenciju radnog vremena: prijava dolaska i odlaska PIN kodom ili telefonom, ko je danas na poslu, kašnjenja, godišnji i bolovanja, mjesečna evidencija sati i izvještaj za obračun plata. Izmišljeni podaci, stvarna logika.">
+<meta name="description" content="Klikabilni demo modula za evidenciju radnog vremena: prijava dolaska i odlaska PIN kodom ili telefonom, ko je danas na poslu, kašnjenja, godišnji i bolovanja, mjesečna evidencija sati, sati po projektu i radnom nalogu i izvještaj za obračun plata. Izmišljeni podaci, stvarna logika.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://datamaks.net/mockups/modul-evidencija-radnog-vremena/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%2323324a'/%3E%3Ccircle%20cx='32'%20cy='32'%20r='17'%20fill='none'%20stroke='%23fff'%20stroke-width='5'/%3E%3Cpath%20d='M32%2021v12l8%205'%20stroke='%23f0a020'%20stroke-width='5'%20fill='none'%20stroke-linecap='round'/%3E%3C/svg%3E">
@@ -282,11 +282,14 @@
   .tact{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
   .ta{height:50px;border:0;border-radius:12px;font-weight:800;font-size:15px;color:#fff;cursor:pointer}
   .ta.in{background:var(--ok)}.ta.pa{background:var(--warn)}.ta.out{background:var(--brand)}
+  .tlab{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:0 0 6px}
+  .tswitch{width:100%;margin-top:8px;min-height:44px}
   .tmsg{margin-top:14px;font-size:14px;min-height:40px;line-height:1.45}
   .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
   .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);background:#141b2b;color:#fff;padding:12px 16px;border-radius:12px;font-size:14px;max-width:92vw;opacity:0;transition:.25s;z-index:80;pointer-events:none}
   .toast.on{opacity:1;transform:translate(-50%,0)}
   .lines{font-size:13.5px}
+  @media(max-width:640px){#modal table.lines th:nth-child(3),#modal table.lines td:nth-child(3){display:table-cell}#modal table.lines th,#modal table.lines td{padding:7px 4px;font-size:12.5px}}
   @media(max-width:560px){.lines th,.lines td{padding:6px 5px}.lines .secondary{padding:6px 8px;font-size:12px}}
 </style>
 </head>
@@ -306,6 +309,7 @@
   <div class="tab active" data-view="danas" onclick="setView('danas')">Danas</div>
   <div class="tab" data-view="prijava" onclick="setView('prijava')">Prijava (terminal)</div>
   <div class="tab" data-view="mjesec" onclick="setView('mjesec')">Mjesečna evidencija</div>
+  <div class="tab" data-view="projekti" onclick="setView('projekti')">Projekti</div>
   <div class="tab" data-view="odsustva" onclick="setView('odsustva')">Odsustva</div>
   <div class="tab" data-view="pregled" onclick="setView('pregled')">Pregled</div>
   <button class="newbtn" onclick="openRucni()">+ Ručni unos</button>
@@ -313,7 +317,7 @@
 </div>
 
 <div class="viberCta">
-  <div class="t"><b>Ovo je demo modula za evidenciju radnog vremena.</b> Prilagođavamo ga vašoj firmi: vaše smjene i odjeli, prijava na terminalu ili telefonom, pravila za prekovremeni i noćni rad, i izvještaj tačno u obliku koji treba vašoj knjigovođi. Modul je spreman za prilagođavanje i obično radi na vašim podacima za 2 do 3 sedmice. Javite se pa da ga pogledamo zajedno.</div>
+  <div class="t"><b>Ovo je demo modula za evidenciju radnog vremena.</b> Prilagođavamo ga vašoj firmi: vaše smjene i odjeli, prijava na terminalu ili telefonom, sati po projektu i radnom nalogu, pravila za prekovremeni i noćni rad, i izvještaj tačno u obliku koji treba vašoj knjigovođi. Modul je spreman za prilagođavanje i obično radi na vašim podacima za 2 do 3 sedmice. Javite se pa da ga pogledamo zajedno.</div>
   <div class="btns">
     <a href="viber://add?number=38765469565" data-kanal="viber" style="background:#7360F2">Pišite na Viber</a>
     <a href="https://wa.me/436677970082" target="_blank" rel="noopener" data-kanal="whatsapp" style="background:#25D366">WhatsApp</a>
@@ -473,6 +477,19 @@ RAD.forEach(r=>{r.mj=genMjesec(r);});
 /* nepotpuni dani: zaboravljena odjava */
 [[2,6],[10,12],[7,19]].forEach(([id,dn])=>{const r=RAD.find(x=>x.id===id);const e=r.mj.find(x=>x.d>=dn&&x.tip==="R");if(e){e.odl=null;e.nep=true;}});
 
+/* projekti i radni nalozi: radnik pri prijavi bira na čemu radi */
+const PROJ=[
+ {k:"RN-2611",n:"Namještaj za hotel",kl:"Hotel Panorama",sat:38,ratio:.74},
+ {k:"RN-2614",n:"Čelična konstrukcija hale",kl:"Gradnja Sjever d.o.o.",sat:42,ratio:1.12},
+ {k:"RN-2620",n:"Montaža opreme u školi",kl:"Općina Centar",sat:35,ratio:.94},
+ {k:"RN-2623",n:"Police za magacin",kl:"Market Lipa",sat:36,ratio:.58},
+ {k:"SU-07",n:"Servisni ugovor, održavanje",kl:"Pekara Zrno",sat:30,ratio:.81}
+];
+const RP={1:[0,1],2:[1,0],3:[0,2],4:[1,3],5:[0,3],6:[2,1],7:[1,0],8:[0,2],20:[1,2],9:[3,0],10:[3,4],11:[4,3],12:[2,1],13:[4,2],14:[1,2]};
+const R2=rng(20261227);
+RAD.forEach(r=>{const p=RP[r.id];r.mj.forEach(e=>{if(e.tip==="R")e.pr=p?(R2()<0.7?p[0]:p[1]):-1;});if(p&&(r.st==="rad"||r.st==="kasni"||r.st==="teren"))r.pr=p[0];});
+const radi=r=>r.st==="rad"||r.st==="kasni"||r.st==="teren";
+
 function satiDana(e,s){
   if(e.tip!=="R"||e.odl==null)return {sat:0,red:0,prek:0,noc:0,kas:false};
   const sm=SMJ[s],sat=(e.odl-e.dol)/60;
@@ -490,6 +507,17 @@ function sumMjesec(r){
   });
   return z;
 }
+
+function projSati(pi){
+  const z={h:0,prek:0,rad:{}};
+  RAD.forEach(r=>r.mj.forEach(e=>{if(e.pr!==pi)return;const x=satiDana(e,r.s),h=x.red+x.prek;if(!h)return;z.h+=h;z.prek+=x.prek;z.rad[r.id]=(z.rad[r.id]||0)+h;}));
+  return z;
+}
+PROJ.forEach((p,i)=>{p.plan=Math.round(projSati(i).h/p.ratio/10)*10;});
+const projPreko=()=>PROJ.filter((p,i)=>projSati(i).h>p.plan).length;
+const iznos=(p,z)=>(z.h-z.prek)*p.sat+z.prek*Math.round(p.sat*1.3*100)/100;
+const km=v=>Math.round(v).toLocaleString("de-DE")+" KM";
+function prPill(pc){return pc>1?'<span class="pill p-late">Preko plana</span>':pc>=.9?'<span class="pill p-soon">Blizu plana</span>':'<span class="pill p-done">U planu</span>';}
 
 /* zahtjevi za odsustvo */
 let ZAH=[
@@ -521,7 +549,7 @@ let VIEW="danas";
 function setView(v){VIEW=v;document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.view===v));render();}
 function render(){
   el("view").classList.toggle("wide",VIEW==="danas");
-  ({danas:renderDanas,prijava:renderPrijava,mjesec:renderMjesec,odsustva:renderOdsustva,pregled:renderPregled})[VIEW]();
+  ({danas:renderDanas,prijava:renderPrijava,mjesec:renderMjesec,odsustva:renderOdsustva,projekti:renderProjekti,pregled:renderPregled})[VIEW]();
   if(VIEW==="danas"){const b=document.querySelector(".board");if(b)enableDragScroll(b);}
 }
 function enableDragScroll(b){
@@ -549,6 +577,7 @@ function card(r){
   let sub=SMJ[r.s].n;
   if(r.dol!=null&&r.st!=="smjena2")sub="Dolazak "+fT(r.dol)+(r.pauza?" · na pauzi":"");
   if(r.st==="teren")sub+=" · "+r.lok;
+  if(radi(r)&&r.pr!=null)sub+=" · "+PROJ[r.pr].k;
   if(r.st==="otisao")sub="Odlazak "+fT(r.odl);
   if(r.st==="smjena2")sub="II smjena, počinje u 15:00";
   return '<div class="card'+(isLate(r)?" late pr-visok":r.st==="rad"?" pr-nizak":" pr-srednji")+'" onclick="openRadnik('+r.id+')">'+
@@ -569,33 +598,40 @@ function renderDanas(){
 }
 
 /* terminal za prijavu (PIN) */
-let PIN="",LOC="Terminal na ulazu",LAST=null;
+let PIN="",LOC="Terminal na ulazu",LAST=null,PRJ=0;
 function renderPrijava(){
   const keys=[1,2,3,4,5,6,7,8,9,"C",0,"⌫"].map(k=>'<button class="pk" onclick="pinKey(\''+k+'\')">'+k+"</button>").join("");
   let h='<div class="viewhead"><h3>Prijava dolaska i odlaska</h3><span class="sub">Ovako izgleda terminal na ulazu ili prijava telefonom. Probajte PIN 1004 (radnik koji nije došao) ili 1001.</span></div>';
   h+='<div class="term"><div class="tclock" id="tclock">'+fT(simNow())+'</div><div class="tdate">'+DANI[NOW.getDay()]+", "+NOW.getDate()+". "+MJESECI[NOW.getMonth()]+'</div>'+
    '<div class="tloc">'+["Terminal na ulazu","Terminal magacin","Telefon, GPS"].map(l=>'<button class="'+(l===LOC?"on":"")+'" onclick="setLoc(\''+l+'\')">'+l+"</button>").join("")+"</div>"+
+   '<div class="tlab">Radim na projektu ili nalogu</div><div class="tloc">'+PROJ.map((p,i)=>'<button class="'+(i===PRJ?"on":"")+'" onclick="setPrj('+i+')">'+p.k+"</button>").join("")+"</div>"+
    '<div class="tpin">'+[0,1,2,3].map(i=>'<span class="'+(PIN.length>i?"f":"")+'"></span>').join("")+"</div>"+
    '<div class="pad">'+keys+"</div>"+
    '<div class="tact"><button class="ta in" onclick="prijavi(\'Dolazak\')">Dolazak</button><button class="ta pa" onclick="prijavi(\'Pauza\')">Pauza</button><button class="ta out" onclick="prijavi(\'Odlazak\')">Odlazak</button></div>'+
+   '<button class="secondary tswitch" onclick="prijavi(\'Promjena\')">Prebaci se na '+PROJ[PRJ].k+"</button>"+
    '<div class="tmsg" id="tmsg">'+(LAST||"Unesite PIN pa izaberite radnju.")+"</div></div>";
-  h+='<div class="panel"><h3>Kako se radnici prijavljuju</h3><div class="hint" style="font-size:14px;line-height:1.6">Terminal sa PIN kodom, karticom ili QR kodom na ulazu u pogon. Vozači i ljudi na terenu prijavljuju se telefonom, uz lokaciju. Svaka prijava odmah se vidi u pregledu Danas i ulazi u mjesečnu evidenciju i obračun sati.</div></div>';
+  h+='<div class="panel"><h3>Kako se radnici prijavljuju</h3><div class="hint" style="font-size:14px;line-height:1.6">Terminal sa PIN kodom, karticom ili QR kodom na ulazu u pogon. Vozači i ljudi na terenu prijavljuju se telefonom, uz lokaciju. Uz prijavu radnik bira projekat ili radni nalog, a kad pređe na drugi posao, prebaci se jednim dodirom. Svaka prijava odmah se vidi u pregledu Danas i ulazi u mjesečnu evidenciju, sate po projektu i obračun.</div></div>';
   el("view").innerHTML=h;
 }
 function pinKey(k){if(k==="C")PIN="";else if(k==="⌫")PIN=PIN.slice(0,-1);else if(PIN.length<4)PIN+=k;LAST=null;renderPrijava();}
 function setLoc(l){LOC=l;renderPrijava();}
+function setPrj(i){PRJ=i;renderPrijava();}
 function prijavi(a){
   const r=RAD.find(x=>x.pin===PIN);
   if(!r){LAST='<span style="color:var(--late)">Nepoznat PIN. Probajte 1001 do 1020.</span>';PIN="";renderPrijava();return;}
   const t=simNow(),sm=SMJ[r.s];
-  const lok=LOC==="Telefon, GPS"?"Telefon, GPS: Banja Luka":LOC;
+  const lok=LOC==="Telefon, GPS"?"Telefon, GPS: Banja Luka":LOC,pk=PROJ[PRJ].k;let lg=a;
   if(a==="Dolazak"){
     if(r.dol!=null&&r.st!=="smjena2"&&r.st!=="nije"){LAST=r.ime+" je već prijavljen od "+fT(r.dol)+".";}
-    else{r.dol=t;r.st=t>sm.od+5&&r.s!=="II"?"kasni":"rad";if(LOC==="Telefon, GPS"){r.st="teren";r.lok="Banja Luka, prijava telefonom";}delete r.nap;
-      LAST="<b>Dobro jutro, "+r.ime.split(" ")[0]+".</b> Dolazak "+fT(t)+" zabilježen"+(t>sm.od+5&&r.s!=="II"?", kašnjenje "+(t-sm.od)+" min.":".");}
+    else{r.dol=t;r.st=t>sm.od+5&&r.s!=="II"?"kasni":"rad";if(LOC==="Telefon, GPS"){r.st="teren";r.lok="Banja Luka, prijava telefonom";}delete r.nap;r.pr=PRJ;
+      LAST="<b>Dobro jutro, "+r.ime.split(" ")[0]+".</b> Dolazak "+fT(t)+" na "+pk+" zabilježen"+(t>sm.od+5&&r.s!=="II"?", kašnjenje "+(t-sm.od)+" min.":".");}
+  }else if(a==="Promjena"){lg="Promjena posla";
+    if(!radi(r)){LAST=r.ime+" sada nije prijavljen na poslu. Prvo Dolazak.";}
+    else if(r.pr===PRJ){LAST=r.ime+" već radi na "+pk+".";}
+    else{const st=r.pr!=null?PROJ[r.pr].k:"";r.pr=PRJ;LAST="<b>"+r.ime+"</b> prebačen"+(st?" sa "+st:"")+" na "+pk+" u "+fT(t)+". Sati se od sada knjiže na novi nalog.";}
   }else if(a==="Pauza"){r.pauza=!r.pauza;LAST=r.ime+(r.pauza?" je na pauzi od ":" se vratio sa pauze u ")+fT(t)+".";}
   else{if(r.dol==null){LAST=r.ime+" danas nema dolazak. Odlazak nije moguć bez dolaska.";}else{r.odl=t;r.st="otisao";r.pauza=false;LAST=r.ime+": odlazak "+fT(t)+", danas "+fH((t-r.dol)/60)+" h.";}}
-  LOG.push({t,r:r.id,a,l:lok});PIN="";renderPrijava();
+  LOG.push({t,r:r.id,a:lg,l:lok+", "+pk});PIN="";renderPrijava();if(window.DMW&&DMW.refresh)DMW.refresh();
 }
 
 /* mjesečna evidencija */
@@ -623,6 +659,55 @@ function renderOdsustva(){
   el("view").innerHTML=h;
 }
 function odluka(id,s){const z=ZAH.find(x=>x.id===id);z.st=s;const r=rad(z.r);if(s==="odob"&&z.v==="Godišnji odmor")r.god=Math.max(0,r.god-z.dana);toast(r.ime+": zahtjev "+(s==="odob"?"odobren":"odbijen")+". Radnik je dobio obavještenje na telefon.");render();if(window.DMW&&DMW.refresh)DMW.refresh();}
+
+/* projekti i radni nalozi */
+function renderProjekti(){
+  const D=PROJ.map((p,i)=>({p,i,z:projSati(i)}));
+  const rez=RAD.reduce((s,r)=>s+r.mj.reduce((a,e)=>{if(e.pr!==-1)return a;const x=satiDana(e,r.s);return a+x.red+x.prek;},0),0);
+  const nap=D.reduce((s,d)=>s+d.z.h,0),izn=D.reduce((s,d)=>s+iznos(d.p,d.z),0);
+  let h='<div class="viewhead"><h3>Sati po projektima i radnim nalozima, '+PERN+'</h3><span class="sub">Radnik pri prijavi bira projekat ili nalog, pa se zna gdje je otišao svaki sat. Kliknite projekat.</span></div>';
+  h+='<table class="tbl"><thead><tr><th>Projekat</th><th>Klijent</th><th class="num">Plan</th><th class="num">Utrošeno</th><th class="num">Danas radi</th><th>Stanje</th><th class="num">Za fakturu</th></tr></thead><tbody>';
+  D.forEach(d=>{const pc=d.z.h/d.p.plan,dn=RAD.filter(r=>radi(r)&&r.pr===d.i).length;
+    h+='<tr class="'+(pc>1?"rowlow":"")+'" onclick="openProjekat('+d.i+')"><td data-label="Projekat"><b>'+d.p.k+'</b><div class="hint">'+d.p.n+'</div></td><td data-label="Klijent">'+d.p.kl+'</td><td data-label="Plan" class="num">'+fH(d.p.plan)+' h</td><td data-label="Utrošeno" class="num"><span>'+fH(d.z.h)+' h <span class="hint">('+Math.round(pc*100)+' %)</span></span></td><td data-label="Danas radi" class="num">'+dn+'</td><td data-label="Stanje">'+prPill(pc)+'</td><td data-label="Za fakturu" class="num">'+km(iznos(d.p,d.z))+"</td></tr>";});
+  h+="</tbody></table>";
+  h+='<div class="grid2" style="margin-top:16px">'+DMC.stack({title:"Plan i stvarni sati po projektu",sub:PERN+": utrošeno u planu, preko plana i preostalo",fmt:v=>fH(v)+" h",parts:[{n:"Utrošeno",c:"var(--brand2)"},{n:"Preko plana",c:"var(--late)"},{n:"Preostalo do plana",c:"#cbd5e1"}],
+     items:D.map(d=>({l:d.p.k,go:"openProjekat("+d.i+")",parts:[{v:Math.min(d.z.h,d.p.plan)},{v:Math.max(0,d.z.h-d.p.plan)},{v:Math.max(0,d.p.plan-d.z.h)}]}))});
+  h+='<div class="panel"><h3>Ukratko</h3>'+
+   '<div class="kv"><span class="k">Sati na projektima</span><span class="v">'+fH(nap)+" h</span></div>"+
+   '<div class="kv"><span class="k">Režija (prodaja i uprava)</span><span class="v">'+fH(rez)+" h</span></div>"+
+   '<div class="kv"><span class="k">Naplativo od ukupnog rada</span><span class="v">'+Math.round(nap/(nap+rez)*100)+" %</span></div>"+
+   '<div class="kv"><span class="k">Za fakturu, bez PDV-a</span><span class="v">'+km(izn)+"</span></div>"+
+   '<div class="kv"><span class="k">Projekti preko plana</span><span class="v">'+projPreko()+"</span></div>"+
+   (nepCount()?'<div class="hint" style="margin-top:8px">'+nepCount()+" dana bez odjave još nije u satima. Ispravite ih u Mjesečnoj evidenciji.</div>":"")+"</div></div>";
+  el("view").innerHTML=h;
+}
+function openProjekat(i){
+  const p=PROJ[i],z=projSati(i),pc=z.h/p.plan;
+  let b="";
+  if(pc>1)b+='<div class="latebanner">Projekat je prešao plan za '+fH(z.h-p.plan)+" h ("+Math.round(pc*100)+" %). Vrijeme je za razgovor s klijentom o dodatnim radovima ili za provjeru procjene.</div>";
+  else if(pc>=.9)b+='<div class="hint" style="margin-bottom:10px;color:var(--warn);font-weight:700">Blizu plana: ostalo je još '+fH(p.plan-z.h)+" h.</div>";
+  b+='<div class="kv"><span class="k">Klijent</span><span class="v">'+p.kl+'</span></div>'+
+   '<div class="kv"><span class="k">Plan</span><span class="v">'+fH(p.plan)+" h</span></div>"+
+   '<div class="kv"><span class="k">Utrošeno</span><span class="v">'+fH(z.h)+" h ("+Math.round(pc*100)+" %), od toga "+fH(z.prek)+" h prekovremeno</span></div>"+
+   '<div class="kv"><span class="k">Satnica za klijenta</span><span class="v">'+p.sat+" KM</span></div>"+
+   '<div class="kv"><span class="k">Danas na projektu</span><span class="v">'+(RAD.filter(r=>radi(r)&&r.pr===i).map(r=>r.ime).join(", ")||"niko")+"</span></div>";
+  const ls=Object.keys(z.rad).map(id=>({r:rad(+id),h:z.rad[id]})).sort((a,b)=>b.h-a.h);
+  b+='<div class="sec-title">Ko je radio na projektu</div><table class="lines"><thead><tr><th>Radnik</th><th>Odjel</th><th class="num">Sati</th><th class="num">Udio</th></tr></thead><tbody>'+
+   ls.map(x=>'<tr style="cursor:pointer" onclick="openRadnik('+x.r.id+',1)"><td>'+x.r.ime+"</td><td>"+odj(x.r).n+'</td><td class="num">'+fH(x.h)+'</td><td class="num">'+Math.round(x.h/z.h*100)+" %</td></tr>").join("")+"</tbody></table>";
+  modal(p.k+" · "+p.n,p.kl+" · "+PERN,b,'<button class="primary" onclick="openFaktura('+i+')">Obračun za fakturu</button><button class="secondary" onclick="closeModal()">Zatvori</button>');
+}
+function openFaktura(i){
+  const p=PROJ[i],z=projSati(i),n=nepCount(),red=z.h-z.prek,ps=Math.round(p.sat*1.3*100)/100;
+  const osn=red*p.sat+z.prek*ps,pdv=osn*.17;
+  let b=n?'<div class="latebanner">'+n+" dana u firmi nema odjavu, pa sati za te dane još nisu u obračunu.</div>":'<div class="hint" style="margin-bottom:10px">Svi dani su potpuni. Obračun ide u fakturisanje.</div>';
+  b+='<table class="lines"><thead><tr><th>Stavka</th><th class="num">Sati</th><th class="num">Cijena</th><th class="num">Iznos</th></tr></thead><tbody>'+
+   "<tr><td>Rad na projektu "+p.k+'</td><td class="num">'+fH(red)+'</td><td class="num">'+p.sat+' KM</td><td class="num">'+km(red*p.sat)+"</td></tr>"+
+   '<tr><td>Prekovremeni rad (+30 %)</td><td class="num">'+fH(z.prek)+'</td><td class="num">'+ps.toLocaleString("de-DE")+' KM</td><td class="num">'+km(z.prek*ps)+"</td></tr>"+
+   '<tr><td><b>Osnovica</b></td><td></td><td></td><td class="num"><b>'+km(osn)+"</b></td></tr>"+
+   '<tr><td>PDV 17 %</td><td></td><td></td><td class="num">'+km(pdv)+"</td></tr>"+
+   '<tr><td><b>Ukupno</b></td><td></td><td></td><td class="num"><b>'+km(osn+pdv)+"</b></td></tr></tbody></table>";
+  modal("Obračun za fakturu",p.k+" · "+p.kl+" · "+PERN,b,'<button class="primary" onclick="closeModal();toast(\'Obračun za '+p.kl+' poslan u fakturisanje.\')">Pošalji u fakturisanje</button><button class="secondary" onclick="openProjekat('+i+')">Nazad na projekat</button>');
+}
 
 /* pregled + grafikoni */
 function renderPregled(){
@@ -662,12 +747,12 @@ function openRadnik(id,tab){
   else if(r.st==="kasni")b+='<div class="latebanner">Danas kasni '+(r.dol-sm.od)+" min (dolazak "+fT(r.dol)+")."+(r.nap?" "+r.nap:"")+"</div>";
   if(z.nep)b+='<div class="latebanner">'+z.nep+(z.nep===1?" dan":" dana")+" u periodu bez odjave. Ispravite prije obračuna plate.</div>";
   b+='<div class="kv"><span class="k">Odjel</span><span class="v">'+odj(r).n+'</span></div><div class="kv"><span class="k">Smjena</span><span class="v">'+sm.n+", "+sm.t+'</span></div>'+
-   '<div class="kv"><span class="k">Danas</span><span class="v">'+stPill(r)+(r.dol!=null&&r.st!=="smjena2"?" dolazak "+fT(r.dol):"")+(r.lok?" · "+r.lok:"")+"</span></div>"+(r.nap&&r.st!=="kasni"?'<div class="kv"><span class="k">Napomena</span><span class="v">'+r.nap+"</span></div>":"")+
+   '<div class="kv"><span class="k">Danas</span><span class="v">'+stPill(r)+(r.dol!=null&&r.st!=="smjena2"?" dolazak "+fT(r.dol):"")+(r.lok?" · "+r.lok:"")+(radi(r)&&r.pr!=null?" · radi na "+PROJ[r.pr].k:"")+"</span></div>"+(r.nap&&r.st!=="kasni"?'<div class="kv"><span class="k">Napomena</span><span class="v">'+r.nap+"</span></div>":"")+
    '<div class="kv"><span class="k">Preostalo godišnjeg</span><span class="v">'+r.god+" dana</span></div>";
   b+='<div class="sec-title">'+PERN+": "+fH(z.sat)+" h redovno, "+fH(z.prek)+" h prekovremeno"+(z.noc?", "+fH(z.noc)+" h noćno":"")+", "+z.kas+" kašnjenja</div>";
   b+='<table class="lines"><thead><tr><th>Dan</th><th>Dolazak</th><th>Odlazak</th><th class="num">Sati</th><th>Napomena</th></tr></thead><tbody>';
   r.mj.forEach((e,i)=>{const x=satiDana(e,r.s);
-    let nap="";if(e.tip==="G")nap="godišnji odmor";else if(e.tip==="B")nap="bolovanje";else if(e.odl==null)nap='<button class="secondary" onclick="ispravi('+r.id+","+i+')">Ispravi odjavu</button>';else{const p=[];if(x.kas)p.push('<span style="color:var(--late)">kasnio '+(e.dol-sm.od)+" min</span>");if(x.prek)p.push("+"+fH(x.prek)+" h prekovremeno");if(e.isp)p.push("ispravio voditelj");nap=p.join(", ");}
+    let nap="";if(e.tip==="G")nap="godišnji odmor";else if(e.tip==="B")nap="bolovanje";else if(e.odl==null)nap='<button class="secondary" onclick="ispravi('+r.id+","+i+')">Ispravi odjavu</button>';else{const p=[];if(x.kas)p.push('<span style="color:var(--late)">kasnio '+(e.dol-sm.od)+" min</span>");if(x.prek)p.push("+"+fH(x.prek)+" h prekovremeno");if(e.isp)p.push("ispravio voditelj");if(e.pr>=0)p.unshift('<span class="hint">'+PROJ[e.pr].k+"</span>");else if(e.pr===-1)p.unshift('<span class="hint">režija</span>');nap=p.join(", ");}
     b+="<tr"+(e.odl==null&&e.tip==="R"?' style="background:#fff6f5"':"")+"><td>"+DANI[e.wd]+" "+e.d+".</td><td>"+(e.tip==="R"?fT(e.dol):"")+"</td><td>"+(e.tip==="R"?(e.odl==null?'<b style="color:var(--late)">nema</b>':fT(e.odl)):"")+'</td><td class="num">'+(x.sat?fH(x.sat):"")+"</td><td>"+nap+"</td></tr>";});
   b+="</tbody></table>";
   modal(r.ime,odj(r).n+" · "+sm.n+" · PIN "+r.pin,b,(r.st==="nije"?'<button class="primary" onclick="obavijesti('+r.id+')">Pošalji poruku radniku</button>':"")+'<button class="secondary" onclick="closeModal()">Zatvori</button>');
@@ -691,6 +776,7 @@ function openRucni(){
   modal("Ručni unos ili ispravka","Kad radnik zaboravi prijavu",
    '<div class="frow"><label>Radnik</label><select id="fr">'+RAD.map(r=>'<option value="'+r.id+'">'+r.ime+"</option>").join("")+'</select></div>'+
    '<div class="row2"><div class="frow"><label>Dolazak</label><input id="fd" value="07:00"></div><div class="frow"><label>Odlazak</label><input id="fo" value="15:00"></div></div>'+
+   '<div class="frow"><label>Projekat ili nalog</label><select id="fp">'+PROJ.map((p,i)=>'<option value="'+i+'">'+p.k+", "+p.n+"</option>").join("")+'</select></div>'+
    '<div class="frow"><label>Razlog</label><select id="fz"><option>Zaboravio prijavu</option><option>Kvar terminala</option><option>Rad na terenu bez signala</option><option>Službeni put</option></select></div>'+
    '<div class="hint">Svaka ručna izmjena čuva ko ju je napravio i kada, da evidencija ostane pouzdana.</div>',
    '<button class="primary" onclick="sacuvajRucni()">Sačuvaj</button><button class="secondary" onclick="closeModal()">Odustani</button>');
@@ -699,7 +785,8 @@ function sacuvajRucni(){
   const r=rad(+el("fr").value),p=s=>{const m=/^(\d{1,2}):(\d{2})$/.exec(s.trim());return m?+m[1]*60+ +m[2]:null;};
   const d=p(el("fd").value);if(d==null){toast("Upišite vrijeme kao 07:00.");return;}
   if(r.st==="nije"||r.st==="smjena2"){r.dol=d;r.st=d>SMJ[r.s].od+5?"kasni":"rad";delete r.nap;}
-  LOG.push({t:simNow(),r:r.id,a:"Ručni unos",l:el("fz").value+", unio voditelj"});
+  r.pr=+el("fp").value;
+  LOG.push({t:simNow(),r:r.id,a:"Ručni unos",l:el("fz").value+", "+PROJ[r.pr].k+", unio voditelj"});
   closeModal();toast("Sačuvano za "+r.ime+". Izmjena je zabilježena.");render();if(window.DMW&&DMW.refresh)DMW.refresh();
 }
 setInterval(()=>{const c=el("tclock");if(c)c.textContent=fT(simNow());},5000);
@@ -1116,6 +1203,7 @@ DMW.init({
   tabs:[
     {v:"danas", n:function(){return RAD.filter(isLate).length;}, tone:"late"},
     {v:"mjesec", n:function(){return nepCount();}, tone:"warn"},
+    {v:"projekti", n:function(){return projPreko();}, tone:"late"},
     {v:"odsustva", n:function(){return cekaCount();}, tone:"warn"}
   ],
   chips:[
@@ -1130,7 +1218,7 @@ DMW.init({
      find:function(){return document.querySelector(".card.late")||document.querySelector(".card");}, after:function(){var r=RAD.find(function(x){return x.st==="nije";})||RAD.find(isLate)||RAD[0];openRadnik(r.id);}},
     {title:"Sve o radniku na jednom mjestu", text:"Današnje stanje, svaki dan u mjesecu, kašnjenja, prekovremeni i preostali godišnji. Poruka radniku je jedan klik.",
      find:function(){return document.querySelector("#modal .latebanner")||document.querySelector("#modal .lines");}, after:function(){try{closeModal();}catch(e){}setView("pregled");}},
-    {title:"A ovo je cijeli pregled", text:"Prekovremeni sati po sedmicama, sati po odjelu i ko najčešće kasni. Na kraju mjeseca izvještaj za obračun plata ide knjigovođi jednim klikom.",
+    {title:"A ovo je cijeli pregled", text:"Prekovremeni sati po sedmicama, sati po odjelu i ko najčešće kasni. Na kraju mjeseca izvještaj za obračun plata ide knjigovođi jednim klikom, a u tabu Projekti vidite sate po projektu i nalogu, spremne za fakturu.",
      before:function(){setView("pregled");}, find:function(){var c=document.querySelectorAll(".dmc");return c[0]||document.querySelector(".panel");}},
     {title:"Ovako bi radilo kod vas", text:"Vaše smjene, odjeli i pravila, prijava kako vama odgovara. Javite nam se pa ga prilagođavamo vašoj firmi.", cta:true}
   ]
