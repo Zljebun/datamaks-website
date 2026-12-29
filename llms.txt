@@ -46,6 +46,7 @@ Ovaj Datamaks je „Datamaks" društvo za programiranje d.o.o. iz Banje Luke, Bo
 ## Blog (direktni odgovori)
 
 - [E-račun i fiskalizacija u regionu: šta mala firma treba da uradi do 2028](https://datamaks.net/blog/e-racun-i-fiskalizacija-sta-treba-mala-firma/)
+- [Putni nalog i dnevnice: šta nalog mora sadržati i kako se računaju dnevnice](https://datamaks.net/blog/putni-nalog-i-dnevnice-kako-se-racunaju/)
 - [Evidencija radnog vremena: šta poslodavac mora voditi i kako bez Excela](https://datamaks.net/blog/evidencija-radnog-vremena-kako-voditi/)
 - [Šta malo preduzeće može automatizovati u 2026 i šta se isplati prvo](https://datamaks.net/blog/sta-automatizovati-malo-preduzece/)
 - [Softver po mjeri ili gotovo rješenje? Kako izabrati](https://datamaks.net/blog/softver-po-mjeri-ili-gotovo-rjesenje/)
