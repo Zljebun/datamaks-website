@@ -1038,4 +1038,64 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://datamaks.net/de/blog/evidencija-radnog-vremena-kako-voditi/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://datamaks.net/blog/evidencija-radnog-vremena-kako-voditi/"/>
   </url>
+  <url>
+    <loc>https://datamaks.net/putni-nalozi/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://datamaks.net/putni-nalozi/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://datamaks.net/hr/putni-nalozi/"/>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://datamaks.net/sr/putni-nalozi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://datamaks.net/en/putni-nalozi/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://datamaks.net/de/putni-nalozi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://datamaks.net/putni-nalozi/"/>
+  </url>
+  <url>
+    <loc>https://datamaks.net/hr/putni-nalozi/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://datamaks.net/putni-nalozi/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://datamaks.net/hr/putni-nalozi/"/>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://datamaks.net/sr/putni-nalozi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://datamaks.net/en/putni-nalozi/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://datamaks.net/de/putni-nalozi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://datamaks.net/putni-nalozi/"/>
+  </url>
+  <url>
+    <loc>https://datamaks.net/sr/putni-nalozi/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://datamaks.net/putni-nalozi/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://datamaks.net/hr/putni-nalozi/"/>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://datamaks.net/sr/putni-nalozi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://datamaks.net/en/putni-nalozi/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://datamaks.net/de/putni-nalozi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://datamaks.net/putni-nalozi/"/>
+  </url>
+  <url>
+    <loc>https://datamaks.net/en/putni-nalozi/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://datamaks.net/putni-nalozi/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://datamaks.net/hr/putni-nalozi/"/>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://datamaks.net/sr/putni-nalozi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://datamaks.net/en/putni-nalozi/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://datamaks.net/de/putni-nalozi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://datamaks.net/putni-nalozi/"/>
+  </url>
+  <url>
+    <loc>https://datamaks.net/de/putni-nalozi/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://datamaks.net/putni-nalozi/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://datamaks.net/hr/putni-nalozi/"/>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://datamaks.net/sr/putni-nalozi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://datamaks.net/en/putni-nalozi/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://datamaks.net/de/putni-nalozi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://datamaks.net/putni-nalozi/"/>
+  </url>
 </urlset>
